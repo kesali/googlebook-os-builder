@@ -1,0 +1,73 @@
+# Android HWUI needs two graphics queues. Use Mesa's common queue emulation for the
+# framework instance, as upstream Turnip does, rather than changing the amdgpu winsys.
+# The two queues share one hardware queue; drop this when RADV supports HWUI upstream.
+# Upstream: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/41924
+
+--- a/src/amd/vulkan/radv_physical_device.c
++++ b/src/amd/vulkan/radv_physical_device.c
+@@ -3007,6 +3007,8 @@
+ radv_get_physical_device_queue_family_properties(struct radv_physical_device *pdev, uint32_t *pCount,
+                                                  VkQueueFamilyProperties **pQueueFamilyProperties)
+ {
++   const char *engine_name = radv_physical_device_instance(pdev)->vk.app_info.engine_name;
++   const bool hwui = DETECT_OS_ANDROID && engine_name && !strcmp(engine_name, "android framework");
+    int num_queue_families = 0;
+    int idx;
+ 
+@@ -3041,7 +3043,7 @@
+             VK_QUEUE_GRAPHICS_BIT | VK_QUEUE_COMPUTE_BIT | VK_QUEUE_TRANSFER_BIT | VK_QUEUE_SPARSE_BINDING_BIT;
+          *pQueueFamilyProperties[idx] = (VkQueueFamilyProperties){
+             .queueFlags = gfx_flags | radv_queue_family_protected_flag(pdev, RADV_QUEUE_GENERAL),
+-            .queueCount = 1,
++            .queueCount = hwui ? 2 : 1,
+             .timestampValidBits = 64,
+             .minImageTransferGranularity = (VkExtent3D){1, 1, 1},
+          };
+--- a/src/amd/vulkan/radv_device.c
++++ b/src/amd/vulkan/radv_device.c
+@@ -1399,8 +1399,8 @@
+    radv_device_finish_border_color(device);
+    radv_device_finish_vrs_image(device);
+ 
+-   for (unsigned i = 0; i < device->queue_count; i++)
+-      radv_queue_finish(&device->queues[i]);
++   for (unsigned i = device->queue_count; i > 0; i--)
++      radv_queue_finish(&device->queues[i - 1]);
+    vk_free(&device->vk.alloc, device->queues);
+    if (device->private_sdma_queue != VK_NULL_HANDLE) {
+       radv_queue_finish(device->private_sdma_queue);
+@@ -1616,7 +1616,19 @@
+          vk_find_struct_const(queue_create->pNext, DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO);
+ 
+       for (unsigned q = 0; q < queue_create->queueCount; q++) {
+-         result = radv_queue_init(device, &device->queues[device->queue_count], q, queue_create, global_priority);
++         struct radv_queue *queue = &device->queues[device->queue_count];
++         if (q > 0 && vk_queue_to_radv(pdev, queue_create->queueFamilyIndex) == RADV_QUEUE_GENERAL) {
++            struct radv_queue *primary = &device->queues[device->queue_count - q];
++            result = vk_queue_init(&queue->vk, &device->vk, queue_create, q);
++            if (result == VK_SUCCESS) {
++               queue->state.qf = primary->state.qf;
++               queue->hw_ctx = primary->hw_ctx;
++               queue->priority = primary->priority;
++               vk_queue_set_emulated(&queue->vk, &primary->vk);
++            }
++         } else {
++            result = radv_queue_init(device, queue, q, queue_create, global_priority);
++         }
+          if (result != VK_SUCCESS)
+             goto fail;
+          device->queue_count++;
+--- a/src/amd/vulkan/radv_queue.c
++++ b/src/amd/vulkan/radv_queue.c
+@@ -2083,6 +2083,11 @@
+ void
+ radv_queue_finish(struct radv_queue *queue)
+ {
++   if (vk_queue_is_emulated(&queue->vk)) {
++      vk_queue_finish(&queue->vk);
++      return;
++   }
++
+    struct radv_device *device = radv_queue_device(queue);
+ 
+    vk_common_DestroyCommandPool(radv_device_to_handle(device), queue->utrace_command_pool, NULL);

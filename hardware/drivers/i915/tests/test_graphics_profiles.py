@@ -1,4 +1,4 @@
-"""Keep the renderer choices explicit and the Vulkan HWUI option opt-in."""
+"""Keep Intel renderer and Vulkan driver selections explicit."""
 
 from pathlib import Path
 import unittest
@@ -18,22 +18,23 @@ def profile_path(name):
 
 
 class GraphicsProfileTests(unittest.TestCase):
-    def test_broadwell_profile_renders_with_gl_and_offers_hasvk_to_apps(self):
+    def test_broadwell_profile_selects_hasvk_and_two_graphics_queues(self):
         profile = profile_path("graphics-intel-hasvk.rc").read_text()
         self.assertIn("setprop ro.hardware.egl mesa", profile)
         self.assertIn("setprop ro.hardware.vulkan intel_hasvk", profile)
-        self.assertIn("setprop ro.hwui.use_vulkan false", profile)
-        self.assertIn("setprop debug.renderengine.vulkan false", profile)
+        self.assertIn("setprop ro.hwui.use_vulkan true", profile)
+        self.assertIn("setprop debug.renderengine.vulkan true", profile)
+        self.assertIn("export HASVK_QUEUE_OVERRIDE gc=2", profile)
         self.assertIn("export GALLIUM_DRIVER iris", profile)
         self.assertIn("sys.gbos_builder.graphics=intel-hasvk", profile)
         for override in ("LIBGL_ALWAYS_SOFTWARE", "zink", "radv"):
             self.assertNotIn(override, profile)
 
-    def test_gen9_and_newer_profile_selects_anv_without_changing_hwui(self):
+    def test_gen9_and_newer_profile_selects_anv_for_vulkan(self):
         profile = profile_path("graphics-intel-anv.rc").read_text()
         self.assertIn("setprop ro.hardware.vulkan intel", profile)
-        self.assertIn("setprop ro.hwui.use_vulkan false", profile)
-        self.assertIn("setprop debug.renderengine.vulkan false", profile)
+        self.assertIn("setprop ro.hwui.use_vulkan true", profile)
+        self.assertIn("setprop debug.renderengine.vulkan true", profile)
         self.assertIn("sys.gbos_builder.graphics=intel-anv", profile)
         install = (REPO / "hardware/drivers/i915/vendor.install").read_text()
         self.assertIn("lib64/hw/vulkan.intel_hasvk.so", install)

@@ -2,8 +2,8 @@
 on load-bpf-programs && property:sys.gbos_builder.graphics=intel-anv
     setprop ro.hardware.egl mesa
     setprop ro.hardware.vulkan intel
-    setprop ro.hwui.use_vulkan false
-    setprop debug.hwui.renderer skiagl
-    setprop debug.renderengine.vulkan false
-    setprop debug.renderengine.backend skiaglthreaded
+    setprop ro.hwui.use_vulkan true
+    setprop debug.hwui.renderer skiavk
+    setprop debug.renderengine.vulkan true
+    setprop debug.renderengine.backend skiavkthreaded
     export GALLIUM_DRIVER iris

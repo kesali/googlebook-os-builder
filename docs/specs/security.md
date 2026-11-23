@@ -2,8 +2,8 @@
 
 **Status:** working with software keys — KeyMint/Gatekeeper boot under enforcing SELinux;
 hardware-backed keys and attestation are unavailable.
-**Last verified:** 2026-11-07 — image and QEMU checks pass with stable software security
-services; all BoringSSL exports match.
+**Last verified:** 2026-11-22 — `make android-image` and `make qemu-check` pass with
+stable software security services and BoringSSL ABI checks.
 
 ## Goal
 Provide Android's required key and lock-screen services without the unavailable security
@@ -14,7 +14,8 @@ Software KeyMint and Gatekeeper from Google's Android 17 emulator image run unmo
 vold unlocks file-based encryption. Portable BoringSSL is ABI-checked and installed for
 the system/vendor consumers. Hardware-backed keys, attestation and rollback resistance
 are not provided. SetupWizard PIN creation, account sign-in and Play Integrity are
-unverified.
+unverified. Updating the host Go tool rebuilt both BoringSSL libraries with different
+bytes; physical-device behavior with these builds remains unverified.
 
 ## Decisions
 - Pin emulator binaries and copy them unmodified with required libraries. Require donor

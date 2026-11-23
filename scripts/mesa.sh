@@ -76,8 +76,8 @@ DESTDIR="$sysroot" cmake --install "$build/expat"
 sed -i "s|^prefix=.*|prefix=$sysroot|" "$sysroot"/lib64/pkgconfig/*.pc
 
 if $configure; then
-    # Google's camera effects require Vulkan 1.2+; strict mode caps RADV and Broadwell's
-    # hasvk at 1.1. hasvk is only for Broadwell's camera; Iris GL still renders the screen.
+    # Strict mode caps RADV and Broadwell's HasVK at Vulkan 1.1; the native profiles
+    # use their non-strict capabilities for Android clients.
     setup "$build/mesa" "$mesa" --cross-file "$out/cross.ini" \
         --prefix=/ --libdir=lib64 --buildtype=release -Db_ndebug=true --wrap-mode=nofallback \
         -Dplatforms=android -Dplatform-sdk-version=35 -Dandroid-stub=true \

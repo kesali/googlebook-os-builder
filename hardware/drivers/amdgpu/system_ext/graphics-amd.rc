@@ -2,8 +2,8 @@
 on load-bpf-programs && property:sys.gbos_builder.graphics=amd
     setprop ro.hardware.egl angle
     setprop ro.hardware.vulkan radeon
-    setprop ro.hwui.use_vulkan false
-    setprop debug.hwui.renderer skiagl
+    setprop ro.hwui.use_vulkan true
+    setprop debug.hwui.renderer skiavk
     setprop debug.renderengine.vulkan true
     setprop debug.renderengine.backend skiavkthreaded
     export MESA_LOADER_DRIVER_OVERRIDE zink

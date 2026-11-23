@@ -21,10 +21,10 @@ class GraphicsProfileTests(unittest.TestCase):
 
     def test_each_graphics_profile_sets_an_explicit_hwui_renderer(self):
         profiles = {
-            "graphics-amd.rc": ("false", "skiagl"),
+            "graphics-amd.rc": ("true", "skiavk"),
             "graphics-softpipe.rc": ("false", "skiagl"),
-            "graphics-intel-anv.rc": ("false", "skiagl"),
-            "graphics-intel-hasvk.rc": ("false", "skiagl"),
+            "graphics-intel-anv.rc": ("true", "skiavk"),
+            "graphics-intel-hasvk.rc": ("true", "skiavk"),
         }
         install_list = expand(SYSTEM_EXT / "install.list")
 
@@ -40,8 +40,8 @@ class GraphicsProfileTests(unittest.TestCase):
         profiles = {
             "graphics-amd.rc": ("true", "skiavkthreaded"),
             "graphics-softpipe.rc": ("false", "skiaglthreaded"),
-            "graphics-intel-anv.rc": ("false", "skiaglthreaded"),
-            "graphics-intel-hasvk.rc": ("false", "skiaglthreaded"),
+            "graphics-intel-anv.rc": ("true", "skiavkthreaded"),
+            "graphics-intel-hasvk.rc": ("true", "skiavkthreaded"),
         }
 
         for name, (vulkan, backend) in profiles.items():

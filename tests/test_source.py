@@ -94,6 +94,7 @@ class SourcePreparationTests(unittest.TestCase):
             "MESA": [
                 "hardware/drivers/drm-handoff/mesa-drm-master.patch",
                 "hardware/drivers/amdgpu/mesa-radv-yv12.patch",
+                "hardware/drivers/amdgpu/mesa-radv-hwui-queues.patch",
                 "hardware/drivers/i915/mesa-hasvk-ahb-format-query.patch",
             ],
             "MINIGBM": [

@@ -61,9 +61,9 @@ DWARVES_REV := d884153887ce06fec729061016f7a0b412f08fc6
 
 # QEMU's softpipe fallback plus laptop RADV/Zink, ANV and Broadwell HasVK. Built from source:
 # Mesa publishes no Android binaries; selected hardware recipes carry our source patches.
-MESA_VERSION := 26.3.0
+MESA_VERSION := 26.3.1
 MESA_URL := https://archive.mesa3d.org/mesa-$(MESA_VERSION).tar.xz
-MESA_SHA := 91d729aa68bb89e4ec857841300bbe922bcb3e52b1f97566ca83930d3b28343a
+MESA_SHA := 4e4e438eac7b840a9383988cbb7c08dad8041da544b9319fc26d319fa7348961
 LIBDRM_VERSION := 2.4.134
 LIBDRM_URL := https://dri.freedesktop.org/libdrm/libdrm-$(LIBDRM_VERSION).tar.xz
 LIBDRM_SHA := ac5e74d157830eb8bee44c6a6bf3ad49774ef0dd2a72bdad74a8f20308b52a95
@@ -120,9 +120,9 @@ BORINGSSL_URL := https://codeload.github.com/google/boringssl/tar.gz/$(BORINGSSL
 BORINGSSL_SHA := d9d20cb1df6a717908eda2340bd222f547d2fe6e3fc46900449da6d214c5bf5d
 # Official host Go runs upstream's FIPS integrity-hash injector, not target Android code.
 # SHA-256 verified against https://go.dev/dl/?mode=json&include=all.
-BORINGSSL_GO_VERSION := 1.27.3
+BORINGSSL_GO_VERSION := 1.27.4
 BORINGSSL_GO_URL := https://go.dev/dl/go$(BORINGSSL_GO_VERSION).linux-amd64.tar.gz
-BORINGSSL_GO_SHA := 65efbc80fdc1fa2cd2631cad5b481777a68e8725f34e89f50fc6ac714e379b40
+BORINGSSL_GO_SHA := 7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
 
 # HttpEngine 150.0.7871.41 has a different BoringSSL/C++ ABI from platform crypto.
 # Pin verified against chromium/src's 150.0.7871.41 DEPS, not inferred from exported symbols.
