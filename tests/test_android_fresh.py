@@ -173,12 +173,12 @@ class FreshImageTests(unittest.TestCase):
         smoke = (REPO / "tools/android_smoke.py").read_text()
         self.assertIn('Path(sys.argv[4]) if len(sys.argv) > 4', smoke.split("def main():")[1])
         self.assertIn(
-            'out / "gbos-builder/ruby-16693588/compact/disk.img"',
+            'out / "gbos-builder/ruby-16833189/compact/disk.img"',
             smoke.split("def main():")[1],
         )
         self.assertNotIn("sys.argv", smoke.split("def verify(")[1].split("def main():")[0])
         uefi = (REPO / "tools/android_uefi_test.py").read_text().split("def main():")[1]
-        self.assertIn('args.out / "gbos-builder/ruby-16693588/compact/disk.img"', uefi)
+        self.assertIn('args.out / "gbos-builder/ruby-16833189/compact/disk.img"', uefi)
 
 
 if __name__ == "__main__":

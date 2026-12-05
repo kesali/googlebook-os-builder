@@ -10,7 +10,7 @@ gbos-builder is a clean-break rename from gbos-dali. New boot media use `GBOS-BO
 use `gbos_builder`. Existing Dali media are not update targets: the owner must explicitly
 flash a new image (erasing that USB) rather than use the updater. No automatic migration is
 provided. The compact private image is versioned by the pinned Ruby recovery build, currently
-`out/gbos-builder/ruby-16693588/compact/disk.img`; older images and saved logs remain in place.
+`out/gbos-builder/ruby-16833189/compact/disk.img`; older images and saved logs remain in place.
 The recovery image's EFI-SYSTEM UUID is embedded in the initrd. When a recovery update changes
 that UUID, the new image needs a fresh USB install; the updater refuses mismatched GPTs.
 Reinstalling erases the selected USB's data. Reuse an existing builder with
@@ -103,12 +103,12 @@ per-recipe runner.
 ### Laptop test image
 
 ```sh
-make android-image       # creates/updates out/gbos-builder/ruby-16693588/compact/disk.img
+make android-image       # creates/updates out/gbos-builder/ruby-16833189/compact/disk.img
 make android-uefi-check  # disposable USB/UEFI boots in QEMU; no physical writes
 ```
 
 Use a **64 GB or larger USB**, preferably USB 3. Install
-[out/gbos-builder/ruby-16693588/compact/disk.img](../out/gbos-builder/ruby-16693588/compact/disk.img)
+[out/gbos-builder/ruby-16833189/compact/disk.img](../out/gbos-builder/ruby-16833189/compact/disk.img)
 with `make install-usb`: **fresh installation erases that USB**.
 The 12 GiB super partition contains system 3 GiB, vendor 1.5 GiB, product 4 GiB,
 system_ext 1.5 GiB and both module partitions 256 MiB: 10.5 GiB allocated, about 1.5 GiB spare.
@@ -388,7 +388,7 @@ images, logical partitions, properties and kernel identity. The default image an
 <https://aluminium-os.com/googlebookos/>.
 
 The inspected Lenovo Googlebook 15 (`ruby`) image contains Android 17 and kernel
-`6.18.21-android17-5-g3938c8d97142-ab16302624`. Google's vendor modules need the GKI build
+`6.18.21-android17-5-g0e2640c903c1-ab16560873`. Google's vendor modules need the GKI build
 below, from that kernel's source with Google's compilers.
 
 ## Googlebook OS kernel (GKI)
@@ -497,7 +497,7 @@ less out/qemu/kernel.log # kernel and Android init log of the last run
 Google's image is the read-only starting point. Only `system`, `system_ext`, `vendor` and
 `vendor_dlkm` are rebuilt, with the changes listed below. QEMU uses this laptop's CPU
 (`-cpu host`, KVM); its only disk is
-`out/gbos-builder/ruby-16693588/compact/disk.img`. The serial shell and QMP monitor are local
+`out/gbos-builder/ruby-16833189/compact/disk.img`. The serial shell and QMP monitor are local
 Unix sockets under `out/qemu/`. Use Android's shutdown menu for an orderly shutdown; Ctrl-C stops QEMU.
 Virtual ACPI S3/S4 sleep is disabled for reliable development sessions. Input uses a standard
 virtio keyboard and relative mouse; the tablet's absolute pointer protocol is not used.
@@ -508,7 +508,7 @@ virtio keyboard and relative mouse; the tablet's absolute pointer protocol is no
   virtio-gpu, input and network modules, then the boot settings: Google's
   plus [android/bootconfig.txt](../android/bootconfig.txt), packed by
   [tools/bootconfig.py](../tools/bootconfig.py).
-- **Disk** (`make android-disk`): the versioned `out/gbos-builder/ruby-16693588/compact/disk.img`,
+- **Disk** (`make android-disk`): the versioned `out/gbos-builder/ruby-16833189/compact/disk.img`,
   a fresh compact GPT
   built by [tools/android_disk.py](../tools/android_disk.py), with A-only super assembled by
   [tools/android_fresh.py](../tools/android_fresh.py) using upstream lpmake.
@@ -629,7 +629,7 @@ Keep that distinction when evaluating new userspace binaries.
 ## Source attribution
 
 - Kernel: [Android common](https://android.googlesource.com/kernel/common/), tag
-  `android17-6.18-2026-06_r52`, GPL-2.0.
+  `android17-6.18-2026-06_r64`, GPL-2.0.
 - GRUB: [2.12](https://www.gnu.org/software/grub/), GPL-3.0-or-later; Debian's
   `grub-efi-amd64-bin` package.
 - Graphics: [Mesa](https://mesa3d.org/), [libdrm](https://dri.freedesktop.org/libdrm/) and

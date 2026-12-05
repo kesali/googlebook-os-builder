@@ -205,6 +205,11 @@ $(GKI)/modules/manifest: FORCE $(GKI)/bzImage $(GOOGLE)/inventory.txt scripts/la
 	$(BUILDER) bash scripts/laptop-modules.sh "$(GKI)/build" "$(TOOLCHAIN)" \
 		kernel/laptop-modules.list "$(GOOGLE)" "$(GKI)/modules"
 
+$(GKI)/qemu-modules/manifest: FORCE $(GKI)/bzImage $(GOOGLE)/inventory.txt scripts/laptop-modules.sh \
+		kernel/qemu-modules.list
+	$(BUILDER) bash scripts/laptop-modules.sh "$(GKI)/build" "$(TOOLCHAIN)" \
+		kernel/qemu-modules.list "$(GOOGLE)" "$(GKI)/qemu-modules"
+
 # Android's QEMU userspace: pinned source graphics + unmodified software security HALs.
 $(MESA_TAR): | $(BUILD_READY)
 	$(BUILDER) bash scripts/fetch.sh "$(MESA_URL)" "$(MESA_SHA)" "$@"
@@ -362,9 +367,12 @@ $(ANDROID)/vbmeta_a.img: android/bootconfig.txt | $(BUILD_READY)
 	@mkdir -p $(@D)
 	$(BUILDER) avbtool make_vbmeta_image --algorithm NONE --flags 3 --padding_size 4096 --output "$@"
 
-$(ANDROID)/modules.lz4: $(GOOGLE)/inventory.txt $(GKI_VIRT) scripts/android-modules.sh scripts/android-overlay.sh tools/hardware_recipes.py \
+$(ANDROID)/modules.lz4: $(GOOGLE)/inventory.txt $(GKI_VIRT) \
+		$(GKI)/qemu-modules/manifest scripts/android-modules.sh \
+		scripts/android-overlay.sh tools/hardware_recipes.py \
 		android/module_ramdisk $(wildcard android/module_ramdisk/*) $(call android_recipe_inputs,module_ramdisk)
-	$(BUILDER) fakeroot bash scripts/android-modules.sh "$(GOOGLE)" android/module_ramdisk "$(GKI_VIRT)" "$@"
+	$(BUILDER) fakeroot bash scripts/android-modules.sh "$(GOOGLE)" \
+		android/module_ramdisk "$(GKI_VIRT)" "$(GKI)/qemu-modules" "$@"
 android-initrd: $(ANDROID)/initrd.img ## Build the initrd: Google's ramdisks, modules, our settings
 $(ANDROID)/initrd.img: $(GOOGLE)/inventory.txt $(ANDROID)/modules.lz4 android/bootconfig.txt scripts/android-initrd.sh tools/bootconfig.py
 	$(BUILDER) bash scripts/android-initrd.sh "$(GOOGLE)" android/bootconfig.txt "$(ANDROID)/modules.lz4" "$@"

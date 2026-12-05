@@ -2,8 +2,8 @@
 
 **Status:** partial — the source-built GKI preserves Google's ABI and selected laptop
 modules build; physical driver and brightness checks remain.
-**Last verified:** 2026-11-14 — `make gki` and `make android-image` passed; the build
-reported 4,501 unchanged Google exports and validated the module metadata and image.
+**Last verified:** 2026-12-05 — `make android-image` and `make qemu-check` passed; the build
+reported 4,503 unchanged Google exports and the screenshot showed the setup welcome screen.
 
 ## Goal
 Build Google's Googlebook kernel from source while keeping Google's modules loadable
@@ -11,21 +11,26 @@ and adding only the drivers required by selected hardware.
 
 ## Current state
 The kernel is pinned to Google's Android 17 GKI release and toolchain. Build checks
-require all 4,501 Google exports and CRCs to match. Laptop modules are signed with the
-build's trusted key and checked against Google's helpers. QEMU uses Google's prebuilt
-virtual-device modules. The owner reports the MSI and Lenovo boot without the firmware
-framebuffer; the current image's physical driver behavior is not fully retested. The i915
+require all 4,503 Google exports and CRCs to match. Laptop modules are signed with the
+build's trusted key and checked against Google's helpers. QEMU's PCI transport modules
+are built from the pinned kernel source, signed with this kernel's key and loaded from
+the first-stage ramdisk; Google prebuilt GPU, input and network modules remain in use.
+The owner reports the MSI and Lenovo boot without the firmware framebuffer; the current
+image's physical driver behavior is not fully retested. The i915
 recipe requests module loading for Intel display-class devices. GKI and image checks pass,
 but generic binding and display are not hardware-verified. Google's original vendor_dlkm
 contains and preloads `xe.ko` with 139 Xe aliases. `CONFIG_DRM_XE` is unset in the resolved
-GKI config, but that does not remove Google's prebuilt vendor module.
+GKI config, but that does not remove Google's prebuilt vendor module. QEMU logs still show
+protected-symbol rejections for `rust_binder`, `zsmalloc` and `ptp`; these did not block the
+tested boot and were not addressed.
 
 ## Decisions
 - Keep Google's exact kernel toolchain and release. A compiler or source mismatch can
   change symbol CRCs and prevent Google's modules from loading.
 - Preserve Google's export list, CRCs, certificate and `TRIM_UNUSED_KSYMS`; never
   relax ABI checks or expose the signing key.
-- Use Google's prebuilt QEMU modules for the same kernel release. Sign added laptop
+- Use Google's prebuilt QEMU GPU, input and network modules. Build the QEMU PCI transport
+  modules from the same source and sign them with this kernel's key; sign added laptop
   modules with the trusted build key.
 - Disable sysfb/simpledrm instead of keeping a custom PCI framebuffer handoff.
 - Preserve Google's Xe module and aliases. The i915 alias requests module loading; the
@@ -41,6 +46,7 @@ GKI config, but that does not remove Google's prebuilt vendor module.
 - [scripts/kernel-source.sh](../../scripts/kernel-source.sh) — pinned source and patches.
 - [scripts/laptop-modules.sh](../../scripts/laptop-modules.sh),
   [kernel/laptop-modules.list](../../kernel/laptop-modules.list) — signed module set.
+- [kernel/qemu-modules.list](../../kernel/qemu-modules.list) — signed QEMU PCI modules.
 - [tools/kabi_check.py](../../tools/kabi_check.py) — Google ABI verification.
 
 ## Verify

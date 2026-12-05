@@ -74,7 +74,7 @@ The pieces, with the files that implement them:
 | Pins | Every download: URL, version, SHA-256 or git commit, and why we use it. | [sources.mk](../sources.mk) |
 | Settings | Recovery image path, CPU count, memory, data size. | [config.mk](../config.mk) |
 | Unpack | Extract Google's partitions read-only and record an inventory. | [Makefile](../Makefile) `unpack` |
-| Kernel | Google's GKI tag `android17-6.18-2026-06_r52`, Google's exact clang/Rust/pahole, our config fragment and patches. Exports and CRCs are checked against Google's. | [kernel/](../kernel), [specs/kernel.md](specs/kernel.md) |
+| Kernel | Google's GKI tag `android17-6.18-2026-06_r64`, Google's exact clang/Rust/pahole, our config fragment and patches. Exports and CRCs are checked against Google's. | [kernel/](../kernel), [specs/kernel.md](specs/kernel.md) |
 | Partitions | Google's original + declared changes → EROFS; each file's metadata is checked. | [scripts/android-partition.sh](../scripts/android-partition.sh), [scripts/android-overlay.sh](../scripts/android-overlay.sh), [tools/fs_metadata.py](../tools/fs_metadata.py) |
 | Replacement check | A replaced library must keep every export that something imports. A replaced APEX keeps its name, version and file list. | [scripts/check-replacements.sh](../scripts/check-replacements.sh) |
 | Vendor link check | Programs we add may link only to vendor libraries or the LLNDK. | [scripts/check-vendor-libs.sh](../scripts/check-vendor-libs.sh) |

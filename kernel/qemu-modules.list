@@ -1,0 +1,4 @@
+# QEMU PCI transport modules need protected kernel symbols, so sign these with this kernel.
+drivers/virtio/virtio_pci_modern_dev.ko
+drivers/virtio/virtio_pci_legacy_dev.ko
+drivers/virtio/virtio_pci.ko

@@ -2,7 +2,8 @@
 
 **Status:** partial — the owner reports essential Lenovo peripherals working and MSI
 booting with the camera still failing; MSI microphone needs a specific retest.
-**Last verified:** 2026-11-14 — owner-reported Lenovo and MSI tests.
+**Last verified:** 2026-12-05 — the image build and QEMU check passed with the updated
+runtime firmware; physical peripheral behavior was not retested.
 
 ## Goal
 Provide best-effort support for most x86-64-v3 laptops, starting with USB boot, native
@@ -15,7 +16,7 @@ available regression targets.
 | MSI graphics | Owner reports working; earlier logs show RADV, with an initial SurfaceFlinger failure |
 | MSI camera | Owner reports failure; recovered logs show a detected USB camera and provider crashes during hardware JPEG initialization |
 | MSI microphone | Previously failed with an I/O error; current test did not explicitly confirm microphone capture |
-| MSI Wi-Fi, touchpad, keyboard, speakers and video | Not retested on Mesa 26.3.0 |
+| MSI Wi-Fi, touchpad, keyboard, speakers and video | Not retested on the current image |
 | MSI Bluetooth, HDMI audio, headphones, brightness slider | Not verified |
 | Lenovo camera, touchpad, graphics, Wi-Fi, brightness, speakers and microphone | Owner reports working; logs show i915 and Mesa Intel rendering |
 | Lenovo HDMI audio and video | Not tested |
@@ -25,6 +26,8 @@ Common network, touchpad and audio recipes package selected modules, firmware an
 device-specific configuration. New hardware claims require physical testing; QEMU cannot
 verify laptop devices. The latest MSI diagnostic recovery is incomplete and unverified;
 it cannot establish that absent errors did not occur.
+The current image uses selected runtime firmware from linux-firmware 20261124. Its image
+build passed, but the updated blobs have not been tested on physical devices.
 
 ## Decisions
 - Keep QEMU and the MSI/Lenovo as available regression targets. No installer or dual

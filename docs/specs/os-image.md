@@ -2,8 +2,8 @@
 
 **Status:** partial — the integrated overlay passes the mandatory setup OTA gate in QEMU;
 complete setup and physical installation remain unverified.
-**Last verified:** 2026-11-15 — a fresh disposable QEMU disk reached user selection after
-Google reported an OTA available; Play early update completed and SELinux was enforcing.
+**Last verified:** 2026-12-05 — `make android-image` and `make qemu-check` passed; the
+updated image reached the Android welcome screen in QEMU with SELinux enforcing.
 
 ## Goal
 Build a private Android disk from Google's recovery image and update only declared OS
@@ -18,7 +18,8 @@ no physical disk is written by the build or validation agent.
 Google's setup requires an OTA even though this image has no compatible update engine.
 A preinstalled resource overlay routes that result to the existing early-update step without
 changing Google's APK. The integrated image passed the OTA gate on a disposable QEMU disk;
-finishing setup and physical hardware remain unverified.
+the Ruby 16833189 image now boots to the welcome screen in QEMU. A repeated build made no
+partition or boot-file writes. Finishing setup and physical hardware remain unverified.
 
 ## Decisions
 - Pin and verify the recovery image before extraction. Apply Google image changes only

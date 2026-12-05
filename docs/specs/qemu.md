@@ -2,7 +2,7 @@
 
 **Status:** parked — bounded graphical boot reaches the Android welcome screen with
 softpipe; SetupWizard and guest networking are not complete.
-**Last verified:** 2026-11-14 — `make qemu-check` passes on the rebuilt image.
+**Last verified:** 2026-12-05 — `make qemu-check` passed; the screenshot was inspected.
 
 ## Goal
 Provide a safe, repeatable graphical development VM and a bounded boot regression check.
@@ -11,7 +11,11 @@ Provide a safe, repeatable graphical development VM and a bounded boot regressio
 QEMU runs the private NVMe disk with KVM, VNC on localhost, virtio input, serial shell
 and QMP. The bounded check verifies boot completion, stable services, enforcing SELinux,
 softpipe, and profile application before the first Zygote and SurfaceFlinger starts.
-The screenshot shows the Android welcome screen; setup has not been completed.
+The screenshot at [out/qemu/screen.png](../../out/qemu/screen.png) shows the Android
+welcome screen; setup has not been completed. QEMU PCI transport modules are built from
+the pinned kernel source and signed with its key because this build rejected the image's
+system_dlkm copies for protected symbols. Other protected-symbol warnings remain for
+`rust_binder`, `zsmalloc` and `ptp`; they did not block this boot and were not investigated.
 Input and USB-UEFI were not checked on the latest image. Network access beyond DHCP,
 Google sign-in and apps remain unverified.
 

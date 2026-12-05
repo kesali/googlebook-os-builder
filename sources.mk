@@ -4,16 +4,16 @@
 
 # Unchanged official Ruby recovery.
 # SHA-256 is for the unzipped image, not its transport ZIP.
-RUBY_RECOVERY_BUILD := 16693588
-RUBY_RECOVERY_SHA := 76af59a4419c61a380c12adb2567009dfd5631377cd4e2de7335c174b30b0121
+RUBY_RECOVERY_BUILD := 16833189
+RUBY_RECOVERY_SHA := a70a5aed786f31fcd5077f477bdb7c688ee81425afec59054618f5316859d91d
 RUBY_RECOVERY_URL := https://dl.google.com/device/recovery/ruby-user/$(RUBY_RECOVERY_BUILD)/recovery.zip
 RUBY_RECOVERY_MEMBER := android-desktop_signed_recovery_image.bin
 
-# Google's Android 17 kernel, June 2026 release 52. Built from source because the instruction
-# emulator below must be compiled into it. A tag can be moved, so the build also
-# checks that it still points at the commit GKI_BUILD (below) was built from.
-KERNEL_TAG := android17-6.18-2026-06_r52
-KERNEL_REV := 3938c8d97142d5cf31543aa96f864a2cf832dda0
+# Google's Android 17 kernel, June 2026 release 64. Built from source because the instruction
+# emulator below must be compiled into it. The recovery image's kernel matches this tag and
+# GKI_BUILD; the build checks that the tag still points to this commit.
+KERNEL_TAG := android17-6.18-2026-06_r64
+KERNEL_REV := 0e2640c903c113b5f9389a9bb6a20c930ae4fce4
 KERNEL_URL := https://android.googlesource.com/kernel/common
 
 # AOSP's lpmake for disposable super-layout experiments. No suitable official standalone
@@ -30,9 +30,9 @@ LP_EXTRAS_URL := https://android.googlesource.com/platform/system/extras
 # (CRCs) is what our rebuild must match. The compiler and pahole commits below have no
 # release tags; compare them with this build's manifest, which lists every commit used:
 # .../$(GKI_BUILD)/kernel_x86_64/latest/raw/manifest_$(GKI_BUILD).xml
-GKI_BUILD := 16302624
+GKI_BUILD := 16560873
 GKI_SYMVERS_URL := https://ci.android.com/builds/submitted/$(GKI_BUILD)/kernel_x86_64/latest/raw/vmlinux.symvers
-GKI_SYMVERS_SHA := db64611c9710f624c60f57219649645d5539c392579a7a8d8d5066b1cc099598
+GKI_SYMVERS_SHA := 5dd5ec3cc7bba44d3e8d67b13dac2bac48b692936cd9a7c635502022870366c8
 # The exports vendor (unsigned) modules may use. Like Google's build, ours keeps only these
 # and what Google's own modules use (CONFIG_TRIM_UNUSED_KSYMS).
 GKI_ABI_URL := https://ci.android.com/builds/submitted/$(GKI_BUILD)/kernel_x86_64/latest/raw/abi_symbollist.raw
@@ -40,7 +40,7 @@ GKI_ABI_SHA := 75f644ab8d3208d0ee9de45664d831a1721a5a5c283c77dea3cae599884e62ed
 # QEMU's virtio drivers (GPU, input, network), prebuilt by Google for this same kernel in its
 # virtual-device build. Only the modules listed in android/module_ramdisk/install.list are used.
 GKI_VIRT_URL := https://ci.android.com/builds/submitted/$(GKI_BUILD)/kernel_virt_x86_64/latest/raw/initramfs.img
-GKI_VIRT_SHA := f827c140e5e20d9cd512e86fac9b22376a26b738af75b3a8b79c3e1f2dcaa9cb
+GKI_VIRT_SHA := 41cbab92f2d8045c8d38410eb40dee73971a292e4806d9a8c80941a8e682815a
 
 # Google's compilers for that kernel. Each repository holds many versions; we fetch
 # only the *_DIR we need. Git verifies the commits.
@@ -67,15 +67,15 @@ MESA_SHA := 4e4e438eac7b840a9383988cbb7c08dad8041da544b9319fc26d319fa7348961
 LIBDRM_VERSION := 2.4.134
 LIBDRM_URL := https://dri.freedesktop.org/libdrm/libdrm-$(LIBDRM_VERSION).tar.xz
 LIBDRM_SHA := ac5e74d157830eb8bee44c6a6bf3ad49774ef0dd2a72bdad74a8f20308b52a95
-EXPAT_VERSION := 2.10.0
-EXPAT_URL := https://github.com/libexpat/libexpat/releases/download/R_2_10_0/expat-$(EXPAT_VERSION).tar.xz
-EXPAT_SHA := c624ba2998fc65df1163a49641ff3f9ab73138b11641d92c86bee0fb01b1bc7f
+EXPAT_VERSION := 2.11.0
+EXPAT_URL := https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-$(EXPAT_VERSION).tar.xz
+EXPAT_SHA := 61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa
 
 # AMD's runtime firmware, unchanged from linux-firmware's official release.
 # SHA-256: https://cdn.kernel.org/pub/linux/kernel/firmware/sha256sums.asc
-FIRMWARE_VERSION := 20261019
+FIRMWARE_VERSION := 20261124
 FIRMWARE_URL := https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-$(FIRMWARE_VERSION).tar.xz
-FIRMWARE_SHA := a10d1ab5baf2c74ba92e8c7cf313e691696c26bddfa6df00db795e48d70cd4ca
+FIRMWARE_SHA := 2cabe10253005f55bf4bbc0ebb25c0964d66f7c4121ffa47853ff1e70ea1aa54
 
 # LineageOS's upstream minigbm includes its Mesa GBM backend. There is no matching Android
 # prebuilt, and Google's allocator lacks AMD support. lineage-23.2's current commit; the
