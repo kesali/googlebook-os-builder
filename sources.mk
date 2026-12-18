@@ -4,16 +4,16 @@
 
 # Unchanged official Ruby recovery.
 # SHA-256 is for the unzipped image, not its transport ZIP.
-RUBY_RECOVERY_BUILD := 16833189
-RUBY_RECOVERY_SHA := a70a5aed786f31fcd5077f477bdb7c688ee81425afec59054618f5316859d91d
+RUBY_RECOVERY_BUILD := 17068098
+RUBY_RECOVERY_SHA := 8e261724a752b5d9518b0ce845ae518e90458464610ac0138630eaaeb283b869
 RUBY_RECOVERY_URL := https://dl.google.com/device/recovery/ruby-user/$(RUBY_RECOVERY_BUILD)/recovery.zip
 RUBY_RECOVERY_MEMBER := android-desktop_signed_recovery_image.bin
 
-# Google's Android 17 kernel, June 2026 release 64. Built from source because the instruction
+# Google's Android 17 kernel, June 2026 release 78. Built from source because the instruction
 # emulator below must be compiled into it. The recovery image's kernel matches this tag and
 # GKI_BUILD; the build checks that the tag still points to this commit.
-KERNEL_TAG := android17-6.18-2026-06_r64
-KERNEL_REV := 0e2640c903c113b5f9389a9bb6a20c930ae4fce4
+KERNEL_TAG := android17-6.18-2026-06_r78
+KERNEL_REV := fd96145aca6763c9b258f9cb11df19d184aae278
 KERNEL_URL := https://android.googlesource.com/kernel/common
 
 # AOSP's lpmake for disposable super-layout experiments. No suitable official standalone
@@ -30,9 +30,9 @@ LP_EXTRAS_URL := https://android.googlesource.com/platform/system/extras
 # (CRCs) is what our rebuild must match. The compiler and pahole commits below have no
 # release tags; compare them with this build's manifest, which lists every commit used:
 # .../$(GKI_BUILD)/kernel_x86_64/latest/raw/manifest_$(GKI_BUILD).xml
-GKI_BUILD := 16560873
+GKI_BUILD := 16943297
 GKI_SYMVERS_URL := https://ci.android.com/builds/submitted/$(GKI_BUILD)/kernel_x86_64/latest/raw/vmlinux.symvers
-GKI_SYMVERS_SHA := 5dd5ec3cc7bba44d3e8d67b13dac2bac48b692936cd9a7c635502022870366c8
+GKI_SYMVERS_SHA := fd73f184ad17d41b2a1168dcc08a72d25226284da42254a250abc89f59899ce6
 # The exports vendor (unsigned) modules may use. Like Google's build, ours keeps only these
 # and what Google's own modules use (CONFIG_TRIM_UNUSED_KSYMS).
 GKI_ABI_URL := https://ci.android.com/builds/submitted/$(GKI_BUILD)/kernel_x86_64/latest/raw/abi_symbollist.raw
@@ -40,7 +40,7 @@ GKI_ABI_SHA := 75f644ab8d3208d0ee9de45664d831a1721a5a5c283c77dea3cae599884e62ed
 # QEMU's virtio drivers (GPU, input, network), prebuilt by Google for this same kernel in its
 # virtual-device build. Only the modules listed in android/module_ramdisk/install.list are used.
 GKI_VIRT_URL := https://ci.android.com/builds/submitted/$(GKI_BUILD)/kernel_virt_x86_64/latest/raw/initramfs.img
-GKI_VIRT_SHA := 41cbab92f2d8045c8d38410eb40dee73971a292e4806d9a8c80941a8e682815a
+GKI_VIRT_SHA := ca5eb24e125981feff8b34095bc3b07ab7fcc8c8d44ffd06889bb4783a00da3b
 
 # Google's compilers for that kernel. Each repository holds many versions; we fetch
 # only the *_DIR we need. Git verifies the commits.
@@ -48,7 +48,7 @@ CLANG_URL := https://android.googlesource.com/platform/prebuilts/clang/host/linu
 CLANG_REV := 4a7d0a5e443c27d8f68fbd46abfab464e1355a69
 CLANG_DIR := clang-r584948c
 RUST_URL := https://android.googlesource.com/platform/prebuilts/rust-toolchain/linux-x86
-RUST_REV := a04f70c5179f23eff11c58cb480acee4afb1334b
+RUST_REV := 844e1621bcf67c25ceae15bdd3ddd698cbe8df7c
 RUST_DIR := 1.91.1.p3
 BINDGEN_URL := https://android.googlesource.com/platform/prebuilts/clang-tools
 BINDGEN_REV := 4155cb466dcd9b53c6f873829c53aa6f905449dd

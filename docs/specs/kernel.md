@@ -2,16 +2,17 @@
 
 **Status:** partial — the source-built GKI preserves Google's ABI and selected laptop
 modules build; physical driver and brightness checks remain.
-**Last verified:** 2026-12-05 — `make android-image` and `make qemu-check` passed; the build
-reported 4,503 unchanged Google exports and the screenshot showed the setup welcome screen.
+**Last verified:** 2026-12-18 — Ruby 17068098 passed `make android-image` and
+`make qemu-check`; all 4,508 Google exports match, and the screenshot shows the setup welcome screen.
 
 ## Goal
 Build Google's Googlebook kernel from source while keeping Google's modules loadable
 and adding only the drivers required by selected hardware.
 
 ## Current state
-The kernel is pinned to Google's Android 17 GKI release and toolchain. Build checks
-require all 4,503 Google exports and CRCs to match. Laptop modules are signed with the
+The kernel is pinned to Google's Android 17 GKI release `android17-6.18-2026-06_r78`
+and toolchain, matching recovery build 17068098 / GKI build 16943297. Build checks
+require all 4,508 Google exports and CRCs to match. Laptop modules are signed with the
 build's trusted key and checked against Google's helpers. QEMU's PCI transport modules
 are built from the pinned kernel source, signed with this kernel's key and loaded from
 the first-stage ramdisk; Google prebuilt GPU, input and network modules remain in use.
@@ -20,9 +21,10 @@ image's physical driver behavior is not fully retested. The i915
 recipe requests module loading for Intel display-class devices. GKI and image checks pass,
 but generic binding and display are not hardware-verified. Google's original vendor_dlkm
 contains and preloads `xe.ko` with 139 Xe aliases. `CONFIG_DRM_XE` is unset in the resolved
-GKI config, but that does not remove Google's prebuilt vendor module. QEMU logs still show
-protected-symbol rejections for `rust_binder`, `zsmalloc` and `ptp`; these did not block the
-tested boot and were not addressed.
+GKI config, but that does not remove Google's prebuilt vendor module. An earlier QEMU image
+logged protected-symbol rejections for `rust_binder`, `zsmalloc` and `ptp`; the Ruby 17068098
+smoke log does not show those rejections and confirms the source-built PCI transport module
+loads. The earlier messages did not block boot.
 
 ## Decisions
 - Keep Google's exact kernel toolchain and release. A compiler or source mismatch can

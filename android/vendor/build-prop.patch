@@ -10,7 +10,7 @@ are written back to the USB. Drop when /data is large and on fast internal stora
 --- a/build.prop
 +++ b/build.prop
 @@ -42,7 +42,6 @@
- ro.vendor.build.security_patch=2026-11-01
+ ro.vendor.build.security_patch=2026-12-01
  ro.product.board=
  ro.board.platform=
 -ro.hwui.use_vulkan=true
@@ -26,7 +26,7 @@ are written back to the USB. Drop when /data is large and on fast internal stora
  ro.opengles.version=196610
  graphics.gpu.profiler.support.gpu_frequency=true
 @@ -123,7 +121,6 @@
- ro.vendor.boot_security_patch=2026-11-01
+ ro.vendor.boot_security_patch=2026-12-01
  ro.media.xml_variant.codecs=_c2_fatcat
  media.c2.hal.selection=aidl
 -ro.hardware.vulkan=intel

@@ -1,13 +1,13 @@
 # Pinned versions vs. newer upstream releases
 
-Upstream review dated 2026-12-18; the previously verified image baseline includes the firmware,
-Expat and coordinated Ruby recovery/GKI updates. Mesa 26.3.2, Go 1.27.5, Android 17 r2 and API 37
-r08 component/image checks pass, including bounded QEMU smoke. Input and physical hardware
-behavior remain unverified.
+Upstream review dated 2026-12-18; the verified image baseline includes firmware, Expat,
+Ruby recovery 17068098 and matching GKI 16943297. Mesa 26.3.2, Go 1.27.5, Android 17 r2
+and API 37 r08 component/image checks pass, including bounded QEMU smoke. Input and physical
+hardware behavior remain unverified.
 
 ## Summary
-Previously updated: linux-firmware 20261124, Expat 2.11.0, Ruby recovery 16833189 and its matching
-GKI kernel build 16560873. This review advances Mesa to 26.3.2, host Go to 1.27.5 and Android 17
+Previously updated: linux-firmware 20261124, Expat 2.11.0, Ruby recovery 17068098 and its matching
+GKI kernel build 16943297. This review advances Mesa to 26.3.2, host Go to 1.27.5 and Android 17
 headers to r2; their component builds and updated image/QEMU smoke pass. The API 37.0 emulator
 image r08 passes the bounded smoke with stable software security services.
 libdrm 2.4.134, NDK r30 and stable build-tools r37 remain current.
@@ -15,10 +15,10 @@ libdrm 2.4.134, NDK r30 and stable build-tools r37 remain current.
 ## Inventory and status
 | Group | Pin (`sources.mk`) | Upstream as of 2026-12-18 | Status |
 |---|---|---|---|
-| Recovery image | `RUBY_RECOVERY_BUILD 16833189`, SHA `a70a5aed…` | [Official Ruby recovery](https://dl.google.com/device/recovery/ruby-user/16833189/recovery.zip); image hash and fingerprint verified locally | **Verified** |
-| Kernel | `KERNEL_TAG android17-6.18-2026-06_r64`, rev `0e2640c…`; `GKI_BUILD 16560873` | [Google CI manifest](https://ci.android.com/builds/submitted/16560873/kernel_x86_64/latest/raw/manifest_16560873.xml) maps the build to this commit; the recovery image reports the matching release | **Matched to recovery; source build and kABI checks pass** |
-| Kernel ABI inputs | `GKI_BUILD 16560873` + SHA-256 pins (L35-47) | [symvers](https://ci.android.com/builds/submitted/16560873/kernel_x86_64/latest/raw/vmlinux.symvers), [ABI list](https://ci.android.com/builds/submitted/16560873/kernel_x86_64/latest/raw/abi_symbollist.raw) and [QEMU modules](https://ci.android.com/builds/submitted/16560873/kernel_virt_x86_64/latest/raw/initramfs.img) downloaded and hashed | **Verified artifacts; image and QEMU checks pass** |
-| Compilers | `CLANG_DIR clang-r584948c`, `RUST_DIR 1.91.1.p3`, bindgen/dwarves revs (L54-70) | The [16560873 manifest](https://ci.android.com/builds/submitted/16560873/kernel_x86_64/latest/raw/manifest_16560873.xml) lists the same pinned toolchain commits | **Verified** |
+| Recovery image | `RUBY_RECOVERY_BUILD 17068098`, SHA `8e261724…` | [Official Ruby recovery](https://dl.google.com/device/recovery/ruby-user/17068098/recovery.zip); image hash and fingerprint verified locally | **Verified; QEMU smoke passes** |
+| Kernel | `KERNEL_TAG android17-6.18-2026-06_r78`, rev `fd96145…`; `GKI_BUILD 16943297` | [Google CI manifest](https://ci.android.com/builds/submitted/16943297/kernel_x86_64/latest/raw/manifest_16943297.xml) maps the build to this commit; the recovery image reports the matching release | **Matched to recovery; source build and 4,508-export kABI checks pass** |
+| Kernel ABI inputs | `GKI_BUILD 16943297` + SHA-256 pins (L35-47) | [symvers](https://ci.android.com/builds/submitted/16943297/kernel_x86_64/latest/raw/vmlinux.symvers), [ABI list](https://ci.android.com/builds/submitted/16943297/kernel_x86_64/latest/raw/abi_symbollist.raw) and [QEMU modules](https://ci.android.com/builds/submitted/16943297/kernel_virt_x86_64/latest/raw/initramfs.img) downloaded and hashed | **Verified artifacts; image and QEMU checks pass** |
+| Compilers | `CLANG_DIR clang-r584948c`, `RUST_DIR 1.91.1.p3`, bindgen/dwarves revs (L54-70) | The [16943297 manifest](https://ci.android.com/builds/submitted/16943297/kernel_x86_64/latest/raw/manifest_16943297.xml) lists the pinned toolchain commits | **Verified** |
 | Android 16 lpmake | `LP_*_REV` from android-16.0.0_r1 (L24-27) | [`platform/system/core` tags](https://android.googlesource.com/platform/system/core/+refs): `android-16.0.0_r2…r4` exist | Newer tags (not needed unless liblp changes) |
 | Android 17 headers | `android-17.0.0_r2` + 7 REVs | [`android-17.0.0_r2`](https://android.googlesource.com/platform/system/core/+/refs/tags/android-17.0.0_r2); changed headers occur in consumed core, native, libdmabufheap and libbase paths | Updated; minigbm and image/QEMU smoke pass |
 | Mesa | 26.3.2 | [Mesa 26.3.2 release notes](https://docs.mesa3d.org/relnotes/26.3.2.html), dated 2026-12-09; official archive lists 26.3.2 | Updated; build and softpipe QEMU smoke pass |
@@ -41,12 +41,15 @@ libdrm 2.4.134, NDK r30 and stable build-tools r37 remain current.
 - **Expat 2.10.0 → 2.11.0**: updated URL to the `R_2_11_0` release and SHA from its
   [official release metadata](https://api.github.com/repos/libexpat/libexpat/releases/tags/R_2_11_0).
   Mesa and image build and QEMU checks pass; this does not verify physical graphics behavior.
-- **Kernel/recovery update**: r52 / GKI 16302624 was replaced together with the recovery image by r64 /
-  GKI 16560873 and recovery build 16833189. Google's manifest maps the new build to the pinned kernel
-  commit and confirms the existing compiler pins. The ABI export-list hash is unchanged; symvers and
-  QEMU-module hashes were updated. The kernel build preserved all 4,503 Google exports; the updated
-  image and bounded QEMU boot pass. The QEMU PCI transport modules are built from source and signed
-  with this kernel's key because the system_dlkm modules failed protected-symbol checks; the tested
+- **Kernel/recovery update**: recovery build 16833189 / r64 / GKI 16560873 was replaced together by
+  recovery build 17068098 / r78 / GKI 16943297. Google's manifest maps the new build to the pinned
+  kernel commit; Clang, bindgen and dwarves are unchanged, while Rust's source revision is updated
+  at the same `1.91.1.p3` version. The ABI export-list hash is unchanged; symvers and QEMU-module
+  hashes were updated. The kernel build preserved all 4,508 Google exports; the image and bounded
+  QEMU boot pass. The native-bridge and vendor build-property patches needed context updates for
+  the recovery's new Berberis version string and December security-patch values. The QEMU PCI
+  transport modules are built from source and signed with this kernel's key because earlier
+  system_dlkm modules failed protected-symbol checks; the tested
   `virtio_pci_modern_dev.ko` signature did not verify against the available kernel certificates.
   Physical device behavior remains unverified.
 - **Mesa 26.3.1 → 26.3.2**: upstream's [26.3.2 release notes](https://docs.mesa3d.org/relnotes/26.3.2.html)
@@ -63,7 +66,7 @@ libdrm 2.4.134, NDK r30 and stable build-tools r37 remain current.
 - **sys-img r06 → r08**: Google's repository metadata identifies r08 as the latest API 37.0 x86_64
   Google APIs image. Its downloaded archive matched Google's published SHA-1; its computed SHA-256 is
   `75ed072b88f9bb7edde0e3d22427deddbdad8be168b058a79269b55de40f6f25`. The source pin selects r08.
-  Against the exact 16833189 recovery image, bounded QEMU smoke confirms stable software
+  Against the exact 17068098 recovery image, bounded QEMU smoke confirms stable software
   KeyMint/Gatekeeper, enforcing SELinux and a SetupWizard welcome screenshot; input was not checked.
 - **Chromium 150 → 158 (HttpEngine)**: pin is tied to the platform's HttpEngine, which comes from the recovery
   image, not an independent choice (comment L139-141). Do not bump without a matching image.
@@ -75,13 +78,14 @@ libdrm 2.4.134, NDK r30 and stable build-tools r37 remain current.
 ## Android 17 QPR2 and the recovery image
 A QPR release, or a new AOSP tag such as `android-17.0.0_r2`, does not by itself imply changing the recovery
 image. The recovery pin (`sources.mk` L8) is a separate Google-distributed build (fingerprint
-`CL3B.260622.286.R2/16833189`, per `docs/research/kernel-vs-ruby-image.md`), and the `android-17.0.0_r2` pins are
+`CL3B.260622.301.R2/17068098`, per `docs/research/kernel-vs-ruby-image.md`), and the `android-17.0.0_r2` pins are
 only minigbm headers (`sources.mk` L97-98). No claim is made that QPR2 requires this image change.
 Any future recovery update needs its own verified SHA-256 (`config.mk` L4-5) and, via the kernel CRC rule
 above, a re-check of the matching kernel pin.
 
 ## Gaps
-- No public index of Ruby recovery builds was found; this build was verified from Google's direct recovery URL.
+- [cros.tech lists Ruby recovery builds](https://cros.tech/googlebook/ruby/); this build was
+  verified from Google's direct recovery URL.
 - Physical device rollback behavior and laptop hardware compatibility remain unverified.
 - The current Mesa, Go, header and API 37 r08 image passes bounded QEMU smoke; input, physical
   hardware and rollback behavior remain unverified.

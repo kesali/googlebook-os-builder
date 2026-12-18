@@ -5,11 +5,11 @@ Drop when one translator works for the owner's apps and the GRUB choice is remov
 
 --- a/system/build.prop
 +++ b/system/build.prop
-@@ -163,7 +163,6 @@
+@@ -164,7 +164,6 @@
  ro.khungtask.enable=true
  apexd.config.erofs_file_backed_mount.use_dio=true
  persist.sys.sf.color_saturation=1.0
 -ro.dalvik.vm.native.bridge=libhoudini.so
  ro.dalvik.vm.isa.arm64=x86_64
  ro.berberis.is_2nd_native_bridge=true
- ro.berberis.version=16.0.0
+ ro.berberis.version=16.0.0+prebuilt
