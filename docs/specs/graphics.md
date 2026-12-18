@@ -2,9 +2,9 @@
 
 **Status:** partial — native Vulkan profiles and RADV's HWUI queue emulation are unverified;
 QEMU retains its softpipe fallback.
-**Last verified:** 2026-12-05 — `make android-image`, `make qemu-check` and a 23-second
-repeat build pass with Mesa 26.3.1 and Expat 2.11.0; the repeat writes no published outputs.
-The QEMU screenshot reaches setup with softpipe; input was not checked.
+**Last verified:** 2026-12-18 — `JOBS=8 make mesa`, `JOBS=8 make minigbm boringssl` and
+`JOBS=8 make qemu-check` pass with Mesa 26.3.2 and Android 17 r2 headers. The screenshot in
+`out/qemu/screen.png` reaches SetupWizard welcome with softpipe; input was not checked.
 
 ## Goal
 Provide a software fallback and best-effort native graphics across more x86-64-v3 laptops,
@@ -12,10 +12,13 @@ keeping model-specific behavior separate from GPU-family selection.
 
 ## Current state
 The pinned Google vendor image includes the ANV HAL at `lib64/hw/vulkan.intel.so`; keep it
-unchanged. The Mesa 26.3.1 build uses Expat 2.11.0 and provides RADV/Zink, Broadwell HasVK
+unchanged. The Mesa 26.3.2 build uses Expat 2.11.0 and provides RADV/Zink, Broadwell HasVK
 and softpipe. A post-fs-data selector maps bound amdgpu to RADV/Zink, i915/Xe to Google's
 ANV, and known Intel PCI ID `8086:1616` to Mesa HasVK; unknown drivers use softpipe. It
 prefers the GPU marked `boot_vga`.
+Mesa 26.3.2 has built successfully, and minigbm compiles against the Android 17 r2 headers.
+The updated image passes bounded QEMU smoke; its screenshot reaches SetupWizard welcome with
+softpipe. Input and native physical graphics remain unverified.
 The pinned drivers expose no stable graphics-generation sysfs attribute, so other i915 devices
 try ANV even if they predate its Gfx9 support. Device quirks now use a separate boot property,
 though GRUB still identifies the two known models by their existing GPU IDs. The image build

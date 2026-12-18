@@ -61,9 +61,9 @@ DWARVES_REV := d884153887ce06fec729061016f7a0b412f08fc6
 
 # QEMU's softpipe fallback plus laptop RADV/Zink, ANV and Broadwell HasVK. Built from source:
 # Mesa publishes no Android binaries; selected hardware recipes carry our source patches.
-MESA_VERSION := 26.3.1
+MESA_VERSION := 26.3.2
 MESA_URL := https://archive.mesa3d.org/mesa-$(MESA_VERSION).tar.xz
-MESA_SHA := 4e4e438eac7b840a9383988cbb7c08dad8041da544b9319fc26d319fa7348961
+MESA_SHA := a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d
 LIBDRM_VERSION := 2.4.134
 LIBDRM_URL := https://dri.freedesktop.org/libdrm/libdrm-$(LIBDRM_VERSION).tar.xz
 LIBDRM_SHA := ac5e74d157830eb8bee44c6a6bf3ad49774ef0dd2a72bdad74a8f20308b52a95
@@ -85,15 +85,15 @@ MINIGBM_URL := https://codeload.github.com/LineageOS/android_external_minigbm-up
 MINIGBM_SHA := e73e16a4d9ae15a49faf299ad14be928bed96004dfb26decd6135d33b75db7f0
 
 # Platform headers for minigbm, not a platform build. These are the peeled commits of
-# android-17.0.0_r1 in the named AOSP repositories; git-fetch.sh verifies every file.
-ANDROID_HEADERS_TAG := android-17.0.0_r1
-ANDROID_CORE_REV := 545d2487e38192a2ce25040897ced877cf6b4f53
-ANDROID_LOGGING_REV := d35ba620451b28512f46ebb5421f783fd77968d5
-ANDROID_HARDWARE_REV := 97ee3e33ec5ba48c0eca8341ed377ac4497a0678
-ANDROID_NATIVE_REV := ae266dcb706d083868578cfedce381ef44488a07
-ANDROID_DMABUF_REV := 09fe72b6ce0feead1b97c2859979b125f815d9b0
-ANDROID_BASE_REV := fef4173e19d97cd4b4fc09a06bccbf800d0d3937
-ANDROID_INTERFACES_REV := 0162af698935100a590b7359581ac8b1b80693e5
+# android-17.0.0_r2 in the named AOSP repositories; git-fetch.sh verifies every file.
+ANDROID_HEADERS_TAG := android-17.0.0_r2
+ANDROID_CORE_REV := f27a8b52f9bf2b6c185c244ea0d7373df6ecfd8a
+ANDROID_LOGGING_REV := c9c510f8657ae7a57295409d3c24301122c4105b
+ANDROID_HARDWARE_REV := 702e817de0374fffa5ba6d5edf4a6389cbe54d59
+ANDROID_NATIVE_REV := 593e3052380a5890d9c5fcefcda1e7275f6a2c01
+ANDROID_DMABUF_REV := 2b24eeb3ee79c84007d9801df4a8ef94a8a7a289
+ANDROID_BASE_REV := fb6ac5c11eca32643491c8132575f33418d7f545
+ANDROID_INTERFACES_REV := ad6c3f901a7d9bcd7129c59c6b2bd59348c8e356
 
 # Only the official AIDL compiler is used. SHA-256 calculated after checking Google's
 # published SHA-1 (repository2-3.xml): 70954e99f4c3d9d46ee70fa32624672fe7cd6ebe.
@@ -107,9 +107,9 @@ NDK_URL := https://dl.google.com/android/repository/android-ndk-r30-linux.zip
 NDK_SHA := 753611f410d002cfcd3f3dc2ef49aad532089d3180b436c060a90bf0fcb64df2
 
 # Only software KeyMint/Gatekeeper and their missing dependencies are taken from here.
-# Google's published SHA-1: 629e507fd5b737c2c836b12b52c81cd0e3b12399.
-ANDROID_EMU_URL := https://dl.google.com/android/repository/sys-img/google_apis/x86_64-37.0_r06.zip
-ANDROID_EMU_SHA := 43f1d4eadf9117a505bbd815704ac5d9aaf4c7ce61c9d99f66305245ce00a191
+# Google's published SHA-1: a266cfbcf4d6c769b166c0af4d68eff0e4f4a5e3.
+ANDROID_EMU_URL := https://dl.google.com/android/repository/sys-img/google_apis/x86_64-37.0_r08.zip
+ANDROID_EMU_SHA := 75ed072b88f9bb7edde0e3d22427deddbdad8be168b058a79269b55de40f6f25
 
 # Google's platform crypto uses SHA-NI without runtime dispatch. Always use this
 # ABI-checked runtime-dispatched build on supported CPUs. The pinned emulator
@@ -120,9 +120,9 @@ BORINGSSL_URL := https://codeload.github.com/google/boringssl/tar.gz/$(BORINGSSL
 BORINGSSL_SHA := d9d20cb1df6a717908eda2340bd222f547d2fe6e3fc46900449da6d214c5bf5d
 # Official host Go runs upstream's FIPS integrity-hash injector, not target Android code.
 # SHA-256 verified against https://go.dev/dl/?mode=json&include=all.
-BORINGSSL_GO_VERSION := 1.27.4
+BORINGSSL_GO_VERSION := 1.27.5
 BORINGSSL_GO_URL := https://go.dev/dl/go$(BORINGSSL_GO_VERSION).linux-amd64.tar.gz
-BORINGSSL_GO_SHA := 7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
+BORINGSSL_GO_SHA := 174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
 
 # HttpEngine 150.0.7871.41 has a different BoringSSL/C++ ABI from platform crypto.
 # Pin verified against chromium/src's 150.0.7871.41 DEPS, not inferred from exported symbols.
